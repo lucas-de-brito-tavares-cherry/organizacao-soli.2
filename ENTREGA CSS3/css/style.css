@@ -1,0 +1,249 @@
+/* ===============================
+   Design System
+=============================== */
+:root {
+  /* Cores */
+  --color-primary: #1e88e5;
+  --color-secondary: #ff7043;
+  --color-success: #43a047;
+  --color-warning: #fdd835;
+  --color-danger: #e53935;
+  --color-neutral-900: #0f1720;
+  --color-neutral-700: #374151;
+  --color-neutral-500: #6b7280;
+  --color-neutral-100: #f3f4f6;
+  --color-white: #ffffff;
+
+  /* Tipografia */
+  --font-family: 'Inter', sans-serif;
+  --fs-xxl: 40px;
+  --fs-xl: 28px;
+  --fs-lg: 20px;
+  --fs-md: 16px;
+  --fs-sm: 14px;
+
+  /* Espaçamento */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+
+  --radius: 8px;
+  --shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+   Reset e global
+=============================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--color-neutral-900);
+  background: var(--color-neutral-100);
+}
+
+img {
+  max-width: 100%;
+  border-radius: var(--radius);
+}
+
+/* ===============================
+   Container
+=============================== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+/* ===============================
+   Header
+=============================== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-white);
+  padding: var(--space-2);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-4);
+}
+
+header .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+header .logo {
+  width: 50px;
+  height: 50px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  border-radius: var(--radius);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--space-2);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--color-neutral-900);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+
+nav a:hover {
+  background: var(--color-neutral-100);
+}
+
+/* ===============================
+   Sections
+=============================== */
+section {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+section h2 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-2);
+}
+
+section p {
+  margin-bottom: var(--space-2);
+}
+
+/* ===============================
+   Grid & Cards
+=============================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.card {
+  background: var(--color-neutral-100);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* ===============================
+   Buttons
+=============================== */
+.btn {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-secondary);
+}
+
+.btn:disabled {
+  background: var(--color-neutral-500);
+  cursor: not-allowed;
+}
+
+/* ===============================
+   Forms
+=============================== */
+form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+form label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-neutral-500);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--color-primary);
+}
+
+/* ===============================
+   Footer
+=============================== */
+footer {
+  text-align: center;
+  padding: var(--space-2);
+  color: var(--color-neutral-700);
+  margin-top: var(--space-4);
+  font-size: var(--fs-sm);
+}
+
+/* ===============================
+   Responsividade
+=============================== */
+@media(max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  nav ul {
+    flex-direction: column;
+    width: 100%;
+  }
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 480px) {
+  header .brand h1 {
+    font-size: var(--fs-lg);
+  }
+  nav a {
+    padding: var(--space-1);
+  }
+}
